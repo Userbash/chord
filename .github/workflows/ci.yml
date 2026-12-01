@@ -53,7 +53,7 @@ jobs:
         run: npm ci
       - name: Pinned Chromium
         id: chrome
-        uses: browser-actions/setup-chrome@v1
+        uses: browser-actions/setup-chrome@v2
         with:
           chrome-version: "131.0.6778.85"
           install-dependencies: "true"
