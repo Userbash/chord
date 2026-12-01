@@ -90,7 +90,7 @@ jobs:
         run: python3 scripts/validate-fixture-junit.py .gate/qa-browser-junit.xml
       - name: Upload .gate
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: qa-browser-gate
           path: .gate
@@ -132,7 +132,7 @@ jobs:
       - name: Release artifact
         run: bash scripts/release.sh --online
       - name: Upload artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: discord-rs-linux-x64
           path: rust/dist/

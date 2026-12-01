@@ -228,7 +228,7 @@ jobs:
 
       - name: Upload Tauri build artifact
         if: ${{ !cancelled() && steps.tauri_artifact.outcome == 'success' }}
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: tauri-${{ matrix.target }}
           path: artifacts/tauri-${{ matrix.target }}/

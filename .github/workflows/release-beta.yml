@@ -86,7 +86,7 @@ jobs:
 
       - name: Upload preflight gate evidence
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: preflight-gate-evidence
           path: .gate
@@ -235,7 +235,7 @@ jobs:
           node --test --test-concurrency=1 "${{ matrix.contract_test }}"
 
       - name: Upload built Linux package artifact (${{ matrix.format }})
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: pkg-${{ matrix.format }}-${{ matrix.distro }}
           path: |
