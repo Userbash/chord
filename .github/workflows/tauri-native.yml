@@ -126,7 +126,7 @@ jobs:
       - name: Restore Windows package cache
         id: vcpkg_cache
         if: matrix.platform == 'windows'
-        uses: actions/cache/restore@v5
+        uses: actions/cache/restore@v6
         with:
           path: ${{ steps.vcpkg_paths.outputs.binary_cache }}
           key: tauri-vcpkg-${{ runner.os }}-${{ matrix.triplet }}-${{ github.sha }}
@@ -237,7 +237,7 @@ jobs:
 
       - name: Save Windows package cache
         if: ${{ !cancelled() && matrix.platform == 'windows' && steps.windows_libraries.outcome == 'success' && steps.vcpkg_cache.outputs.cache-hit != 'true' }}
-        uses: actions/cache/save@v5
+        uses: actions/cache/save@v6
         with:
           path: ${{ steps.vcpkg_paths.outputs.binary_cache }}
           key: ${{ steps.vcpkg_cache.outputs.cache-primary-key }}
